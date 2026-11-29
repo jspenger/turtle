@@ -73,9 +73,9 @@ Definition E (e : env) : property state :=
                                         /\ exec_init_src_1 (tl_fib_impl_sec e) (e "tl_fib") s')).
 
 Theorem thm_1 :
-        valid ((\rmap (rm e_static)
+        valid ((\map (rm e_static)
                         (E e_static \land exec_static tl_fib_impl_s))
-                \impl (\rmap (rm e_static)
+                \impl (\map (rm e_static)
                         (tl_fib_spec e_static))).
         Proof.
         (* TODO *) Admitted.

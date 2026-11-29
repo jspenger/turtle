@@ -9,13 +9,13 @@ Require Import turtle.compat.sail.riscv.examples.fib.thm_1.
 #[local] Open Scope tla_scope.
 
 Theorem thm_2_1 :
-        valid ((\rmap (rm e_static) (E e_static \land unsafe_libc e_static))
-                        \impl (\univ_rmap (rm e_static) (unsafe_libc e_static))).
+        valid ((\map (rm e_static) (E e_static \land unsafe_libc e_static))
+                        \impl (\univ_map (rm e_static) (unsafe_libc e_static))).
         Proof.
         (* TODO *) Admitted.
 
 Theorem thm_2_2 :
-        valid ((\rmap (rm e_static) (E e_static \land exec_static main_s))
-                        \impl (\univ_rmap (rm e_static) (exec_static main_s))).
+        valid ((\map (rm e_static) (E e_static \land exec_static main_s))
+                        \impl (\univ_map (rm e_static) (exec_static main_s))).
         Proof.
         (* TODO *) Admitted.

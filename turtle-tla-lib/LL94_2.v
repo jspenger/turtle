@@ -35,11 +35,11 @@ Proof. intros y _. reflexivity. Qed.
 
 (* \EE `x`: `F` *)
 Definition EExists {Id Var : Type} (x : Id) (F : property (State Id Var)) : property (State Id Var) :=
-    ExistentialRefinementRelation (equal_up_to_x x) F.
+    RelMap (equal_up_to_x x) F.
 
 (* \AA `x`: `F` *)
 Definition FForall {Id Var : Type} (x : Id) (F : property (State Id Var)) : property (State Id Var) :=
-    UniversalRefinementRelation (equal_up_to_x x) F.
+    UniversalRelMap (equal_up_to_x x) F.
 
 (* Use `\st` standing for "such that" instead of `:`. This avoids confusion
    with Coq's token `:` standing for "type of". *)

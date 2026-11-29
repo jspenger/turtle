@@ -110,10 +110,10 @@ Corollary Decomposition2 {State2 : Type} (r : State -> State2 -> Prop) (E : nat 
                 \impl (E i))) ->
     (* 2. (b) *)
     (forall i : nat,
-            valid (((E i) \land ((\rrel r (Ml i)) \land (\A j \st ((\lift0 (j < i)) \impl (M j)))))
+            valid (((E i) \land ((\rel_map r (Ml i)) \land (\A j \st ((\lift0 (j < i)) \impl (M j)))))
                 \impl (M i))) ->
     (* ...then *)
-    valid ((\rrel r (\A i \st Ml i)) \impl (\A i \st M i)).
+    valid ((\rel_map r (\A i \st Ml i)) \impl (\A i \st M i)).
 Proof.
 (* TODO *) Admitted.
 
@@ -182,17 +182,17 @@ Proof.
 (* TODO: Generalize similarly to the Decomposition theorem(s). *)
 Theorem LocalDecomposition {State2 : Type} (f : State -> State2) (E1 : prop) (E2 : property State2) (F G H : prop) :
     (* If... *)
-    valid ((E2 \land (\rmap f (F \land E1)))
-                \impl (\rmap f G)) ->
-    valid ((E2 \land (\rmap f H))
-                \impl (\univ_rmap f H)) ->
+    valid ((E2 \land (\map f (F \land E1)))
+                \impl (\map f G)) ->
+    valid ((E2 \land (\map f H))
+                \impl (\univ_map f H)) ->
     valid (H
                 \impl E1) ->
-    valid ((\rmap f H)
+    valid ((\map f H)
                 \impl E2) ->
     (* ...then *)
-    valid ((\rmap f (F \land H))
-                \impl (\rmap f (G \land H))).
+    valid ((\map f (F \land H))
+                \impl (\map f (G \land H))).
 Proof.
 (* TODO *) Admitted.
 
@@ -200,28 +200,28 @@ Proof.
 (* TODO: Generalize similarly to the Decomposition theorem(s). *)
 Theorem LocalDecomposition0 {State2 : Type} (r : State -> State2 -> Prop) (E1 : prop) (E2 : property State2) (F G H : prop) :
     (* If... *)
-    valid ((E2 \land (\rrel r (F \land E1)))
-                \impl (\rrel r G)) ->
-    valid ((E2 \land (\rrel r H))
-                \impl (\univ_rrel r H)) ->
+    valid ((E2 \land (\rel_map r (F \land E1)))
+                \impl (\rel_map r G)) ->
+    valid ((E2 \land (\rel_map r H))
+                \impl (\univ_rel_map r H)) ->
     valid (H
                 \impl E1) ->
-    valid ((\rrel r H)
+    valid ((\rel_map r H)
                 \impl E2) ->
     (* ...then *)
-    valid ((\rrel r (F \land H))
-                \impl (\rrel r (G \land H))).
+    valid ((\rel_map r (F \land H))
+                \impl (\rel_map r (G \land H))).
 Proof.
 (* TODO *) Admitted.
 
 (* Not from refs *)
 #[local] Example ex_02 {State2 : Type} (f : State -> State2) (F G H : prop) :
-    valid ((\rmap f F)
-                \impl (\rmap f G)) ->
-    valid ((\rmap f H)
-                \impl (\univ_rmap f H)) ->
-    valid ((\rmap f (F \land H))
-                \impl (\rmap f (G \land H))).
+    valid ((\map f F)
+                \impl (\map f G)) ->
+    valid ((\map f H)
+                \impl (\univ_map f H)) ->
+    valid ((\map f (F \land H))
+                \impl (\map f (G \land H))).
 Proof.
 (* TODO *) Admitted.
 

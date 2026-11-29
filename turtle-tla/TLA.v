@@ -48,7 +48,7 @@ Definition util_stuttering_equivalent {State : Type} (b c : behavior State) : Pr
         /\ (forall n : nat, b (f n) = c (g n)).
 
 (* Stuttering equivalent with respect to relation `r`. *)
-Definition util_stuttering_equivalent0 {State1 State2 : Type} (r : State1 -> State2 -> Prop) (b : behavior State1) (c : behavior State2) : Prop :=
+Definition util_stuttering_equivalent_rel {State1 State2 : Type} (r : State1 -> State2 -> Prop) (b : behavior State1) (c : behavior State2) : Prop :=
     exists f g : nat -> nat,
         util_monotone f
         /\ util_monotone g
@@ -176,40 +176,126 @@ Section tla.
 
 End tla.
 
-(* Temporal expressions (Part II). *)
+Section tla_map.
 
-(* Also known as "Refinement Mapping" *)
-(* \rmap `abstraction_function` `F` *)
-Definition ExistentialRefinementMapping {State1 State2 : Type} (abstraction_function : State1 -> State2) (F : property State1) : property State2 :=
-    fun beh2 =>
-        exists beh1 : behavior State1,
-            (util_stuttering_equivalent (fun n : nat => abstraction_function (beh1 n)) beh2)
-            /\ (F beh1).
+    Context {St1 St2 : Type}.
+    #[local] Notation prop1 := (property St1).
+    #[local] Notation prop2 := (property St2).
 
-(* \univ_rmap `abstraction_function` `F` *)
-Definition UniversalRefinementMapping {State1 State2 : Type} (abstraction_function : State1 -> State2) (F : property State1) : property State2 :=
-    fun beh2 =>
-        forall beh1 : behavior State1,
-            (util_stuttering_equivalent (fun n : nat => abstraction_function (beh1 n)) beh2)
-            -> (F beh1).
+    (* Temporal expressions (Part II). *)
 
-(* \rrel `abstraction_relation` `F` *)
-(* This is a generalization of the "temporal existential quanitification"
-   operator. `\EE x: F` is equivalent to `\rrel equal_up_to_x F` where
-   `equal_up_to_x` is an abstraction relation that contains pairs of states
-   that are equal for all variables that are not `x`. *)
-Definition ExistentialRefinementRelation {State1 State2 : Type} (abstraction_relation : State1 -> State2 -> Prop) (F : property State1) : property State2 :=
-    fun beh2 =>
-        exists beh1: behavior State1,
-            (util_stuttering_equivalent0 abstraction_relation beh1 beh2)
-            /\ F beh1.
+    (* We depart from common TLA terminology for the naming of operators
+        relating to 'temporal quantifiers' and 'refinement mappings'.
+            The 'refinement mapping' operation as defined in 'The
+        Existence of Refinement Mappings' by Lamport and Abadi in 1991
+        corresponds closely to the `\map` operation here. 
+            The 'existential temporal quantification' operation from
+        TLA/TLAplus corresponds closely to the `\EE` operation in
+        [tulip.tla.lib.LL94_2.v].
+            The 'WITH' operation from from TLAplus corresponds closely to the
+        `\subst` operation here.
+        *)
 
-(* \univ_rrel `abstraction_relation` `F` *)
-Definition UniversalRefinementRelation {State1 State2 : Type} (abstraction_relation : State1 -> State2 -> Prop) (F : property State1) : property State2 :=
-    fun beh2 =>
-        forall beh1: behavior State1,
-            (util_stuttering_equivalent0 abstraction_relation beh1 beh2)
-            -> F beh1.
+    (* Map operator to transform/abstract a `property` from state `St1` to
+            state `St2` along the abstraction function `f`. This is the
+            (default) existential variant, c.f. `UniversalMap`.
+                This definition is what typically is referred to as 'refinement
+            mapping', where `f` is to be read as 'abstraction function'.
+        *)
+    (* \map `f` `F` *)
+    Definition Map (f : St1 -> St2) (F : prop1) : prop2 :=
+        fun beh2 =>
+            exists beh1 : behavior St1,
+                (util_stuttering_equivalent
+                    (fun n : nat => f (beh1 n))
+                    beh2)
+                /\ (F beh1).
+
+    (* \univ_map `f` `F` *)
+    Definition UniversalMap (f : St1 -> St2) (F : prop1) : prop2 :=
+        fun beh2 =>
+            forall beh1 : behavior St1,
+                (util_stuttering_equivalent
+                    (fun n : nat => f (beh1 n))
+                    beh2)
+                -> (F beh1).
+
+    (* Relational map operator to transform/abstract a `property` from state
+        `St1` to state `St2` along the abstraction relation `r`. This is the
+        (default) existential variant, c.f. `UniversalRelMap`.
+            This definition is a generalization of the 'temporal existential
+        quantification' operator. `\EE x: F` is equivalent to
+        `\rel_map equal_up_to_x F` where `equal_up_to_x` is an abstraction
+        relation that contains pairs of states that are equal for all
+        variables that are not `x`. 
+        *)
+    (* \rel_map `r` `F` *)
+    Definition RelMap (r : St1 -> St2 -> Prop) (F : prop1) : prop2 :=
+        fun beh2 =>
+            exists beh1: behavior St1,
+                (util_stuttering_equivalent_rel r
+                    beh1
+                    beh2)
+                /\ F beh1.
+
+    (* \univ_rel_map `r` `F` *)
+    Definition UniversalRelMap (r : St1 -> St2 -> Prop) (F : prop1) : prop2 :=
+        fun beh2 =>
+            forall beh1: behavior St1,
+                (util_stuttering_equivalent_rel r
+                    beh1
+                    beh2)
+                -> F beh1.
+
+    (* The following are operators for the reverse direction named with prefix
+        'pre' *)
+
+    (* \premap `f` `F` *)
+    Definition PreMap (f : St1 -> St2) (F : prop2) : prop1 :=
+        fun beh1 =>
+            exists beh2 : behavior St2,
+                (util_stuttering_equivalent
+                    (fun n : nat => f (beh1 n))
+                    beh2)
+                /\ (F beh2).
+
+    (* \pre_univ_map `f` `F` *)
+    Definition PreUniversalMap (f : St1 -> St2) (F : prop2) : prop1 :=
+        fun beh1 =>
+            forall beh2 : behavior St2,
+                (util_stuttering_equivalent
+                    (fun n : nat => f (beh1 n))
+                    beh2)
+                -> (F beh2).
+
+    (* \pre_rel_map `r` `F` *)
+    Definition PreRelMap (r : St1 -> St2 -> Prop) (F : prop2) : prop1 :=
+        fun beh1 =>
+            exists beh2 : behavior St2,
+                (util_stuttering_equivalent_rel r
+                    beh1
+                    beh2)
+                /\ F beh2.
+
+    (* \pre_univ_rel_map `r` `F` *)
+    Definition PreUniversalRelMap (r : St1 -> St2 -> Prop) (F : prop2) : prop1 :=
+        fun beh1 =>
+            forall beh2 : behavior St2,
+                (util_stuttering_equivalent_rel r
+                    beh1
+                    beh2)
+                -> F beh2.
+
+    (* Substitution operator along function `f`. Equivalent to `PreMap f F`
+        and `PreUniversalMap f F` under the hypothesis that `F` is stuttering
+        closed.
+        *)
+    (* \subst `f` `F` *)
+    Definition Substitution (f : St1 -> St2) (F : prop2) : prop1 :=
+        fun beh1 =>
+            F (fun n : nat => f (beh1 n)).
+
+End tla_map.
 
 (* ========================================================================== *)
 (* Notation                                                                   *)
@@ -342,18 +428,38 @@ Notation "\sf A \sub vars" :=
     (StrongFairness vars A)
     (at level 20, vars at level 0, A at level 100) : tla_scope.
 
-Notation "\rmap f F" :=
-    (ExistentialRefinementMapping f F)
+Notation "\map f F" :=
+    (Map f F)
     (at level 20, f at level 0, right associativity) : tla_scope.
 
-Notation "\univ_rmap f F" :=
-    (UniversalRefinementMapping f F)
+Notation "\univ_map f F" :=
+    (UniversalMap f F)
     (at level 20, f at level 0, right associativity) : tla_scope.
 
-Notation "\rrel r F" :=
-    (ExistentialRefinementRelation r F)
+Notation "\rel_map r F" :=
+    (RelMap r F)
     (at level 20, r at level 0, right associativity) : tla_scope.
 
-Notation "\univ_rrel r F" :=
-    (UniversalRefinementRelation r F)
+Notation "\univ_rel_map r F" :=
+    (UniversalRelMap r F)
     (at level 20, r at level 0, right associativity) : tla_scope.
+
+Notation "\pre_map f G" :=
+    (PreMap f G)
+    (at level 20, f at level 0, right associativity) : tla_scope.
+
+Notation "\pre_univ_map f G" :=
+    (PreUniversalMap f G)
+    (at level 20, f at level 0, right associativity) : tla_scope.
+
+Notation "\pre_rel_map r G" :=
+    (PreRelMap r G)
+    (at level 20, r at level 0, right associativity) : tla_scope.
+
+Notation "\pre_univ_rel_map r G" :=
+    (PreUniversalRelMap r G)
+    (at level 20, r at level 0, right associativity) : tla_scope.
+
+Notation "\subst f G" :=
+    (Substitution f G)
+    (at level 20, f at level 0, right associativity) : tla_scope.

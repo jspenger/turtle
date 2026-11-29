@@ -65,8 +65,8 @@ Definition stepcond_internal (s s' : state) : Prop :=
         - System V ABI compatible
         *)
 Definition tl_fib_spec (e : env) : property state :=
-        \rmap _glu_asm_lower (
-                (\rrel _glu_tla_lift spec_tla.spec)
+        \map _glu_asm_lower (
+                (\rel_map _glu_tla_lift spec_tla.spec)
                 (* If labels are equal then args are equal
                         *)
                 \land [] \lift1 (fun s =>

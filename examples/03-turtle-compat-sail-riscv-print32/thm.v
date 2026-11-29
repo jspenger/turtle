@@ -68,9 +68,9 @@ Definition rm (e : env) (s : state) : option Z :=
         `e_static` under the refinement relation `rm`.
         *)
 Theorem thm_2 :
-        valid ((\rmap (rm e_static)
+        valid ((\map (rm e_static)
                         (exec_static main_1_s \land unsafe_libc e_static))
-                \impl (\rmap (rm e_static)
+                \impl (\map (rm e_static)
                         (exec_static main_2_s \land unsafe_libc e_static))).
         Proof.
         (* TODO *) Admitted.

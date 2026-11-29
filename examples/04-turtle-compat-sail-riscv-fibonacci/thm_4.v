@@ -21,7 +21,7 @@ Definition spec_linked : property state :=
                 \land exec_static main_s.
 
 Theorem thm_4 :
-        valid ((\rmap (rm e_static) impl_linked)
-                        \impl (\rmap (rm e_static) spec_linked)).
+        valid ((\map (rm e_static) impl_linked)
+                        \impl (\map (rm e_static) spec_linked)).
         Proof.
         (* TODO *) Admitted.
