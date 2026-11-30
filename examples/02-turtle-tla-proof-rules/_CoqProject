@@ -3,5 +3,4 @@
 -Q ../../turtle-tla turtle.tla
 -Q .               turtle.examples.proofrules
 
-RefinementRules.v
 CompositionRules.v
