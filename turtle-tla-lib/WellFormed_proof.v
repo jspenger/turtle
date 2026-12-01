@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.tla.lib.WellFormed_def.
 
-#[local] Open Scope tla_scope.
-
 Section rules.
 
 Context {State : Type}.

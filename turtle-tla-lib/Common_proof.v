@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.tla.lib.Common_def.
 
-#[local] Open Scope tla_scope.
-
 Section common.
 
 Context {State : Type}.

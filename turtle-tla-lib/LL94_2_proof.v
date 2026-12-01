@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.tla.lib.LL94_2_def.
 
-#[local] Open Scope tla_scope.
-
 Lemma equal_up_to_x_refl_proof {Id Var : Type} (x : Id) (s : LL94_2_def.State Id Var) :
     @equal_up_to_x_refl_def Id Var x s.
 Proof. intros y _. reflexivity. Qed.

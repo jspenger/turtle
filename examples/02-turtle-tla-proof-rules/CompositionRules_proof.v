@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.examples.proofrules.CompositionRules_def.
 
-#[local] Open Scope tla_scope.
-
 Lemma property_implies_closure_proof {State : Type} (F : property State) :
     @property_implies_closure_def State F.
 Proof.

@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.tla.lib.AL95_def.
 
-#[local] Open Scope tla_scope.
-
 Section al95.
 
 Context {State : Type}.

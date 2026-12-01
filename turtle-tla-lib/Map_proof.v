@@ -3,8 +3,6 @@
 Require Import turtle.tla.TLA.
 Require Import turtle.tla.lib.Map_def.
 
-#[local] Open Scope tla_scope.
-
 Section map.
 
 Context {St1 St2 : Type}.

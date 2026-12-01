@@ -2,8 +2,6 @@
 
 Require Import turtle.examples.hourclock.HourClock_def.
 
-#[local] Open Scope tla_scope.
-
 Theorem hc_impl_type_ok_proof :
     hc_impl_type_ok_def.
 Proof.
