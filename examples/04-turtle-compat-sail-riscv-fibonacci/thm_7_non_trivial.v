@@ -1,40 +1,32 @@
 (* SPDX-License-Identifier: NoAssertionLicense *)
 
-Require Import Stdlib.Strings.String.
-
-Require Import turtle.tla.TLA.
-Require Import turtle.compat.sail.riscv.prelude_all.
-Require Import turtle.compat.sail.riscv.examples.fib.thm_1.
-Require Import turtle.compat.sail.riscv.examples.fib.thm_4.
-
-#[local] Open Scope string_scope.
-#[local] Open Scope tla_scope.
-
-Definition non_trivial (F : property state) : Prop :=
-        (exists beh, F beh)
-                /\ (exists beh, ~ F beh).
+Require Export turtle.compat.sail.riscv.examples.fib.thm_7_non_trivial_def.
+Require turtle.compat.sail.riscv.examples.fib.thm_7_non_trivial_proof.
 
 Theorem thm_7_non_trivial :
-        non_trivial impl_linked.
+        thm_7_non_trivial_def.
 Proof.
-(* TODO *) Admitted.
+exact @thm_7_non_trivial_proof.thm_7_non_trivial_proof.
+Qed.
+Print Assumptions thm_7_non_trivial.
 
 Theorem thm_7_non_trivial_2 :
-        non_trivial spec_linked.
+        thm_7_non_trivial_2_def.
 Proof.
-(* TODO *) Admitted.
-
-Definition pc_at_exit (s : state) : Prop :=
-        _pc_addr s = e_static "exit".
+exact @thm_7_non_trivial_proof.thm_7_non_trivial_2_proof.
+Qed.
+Print Assumptions thm_7_non_trivial_2.
 
 Theorem thm_7_termination :
-        valid (impl_linked
-                \impl <>[] \lift1 pc_at_exit).
+        thm_7_termination_def.
 Proof.
-(* TODO *) Admitted.
+exact @thm_7_non_trivial_proof.thm_7_termination_proof.
+Qed.
+Print Assumptions thm_7_termination.
 
 Theorem thm_7_termination_2 :
-        valid (spec_linked
-                \impl <>[] \lift1 pc_at_exit).
+        thm_7_termination_2_def.
 Proof.
-(* TODO *) Admitted.
+exact @thm_7_non_trivial_proof.thm_7_termination_2_proof.
+Qed.
+Print Assumptions thm_7_termination_2.

@@ -1,9 +1,9 @@
 (* SPDX-License-Identifier: Apache-2.0 OR MIT *)
 
 Require Import turtle.tla.TLA.
-Require Import turtle.tla.TLA_2.
 
-#[local] Open Scope tla_scope.
+Require Export turtle.tla.lib.Map_def.
+Require turtle.tla.lib.Map_proof.
 
 Section map.
 
@@ -11,131 +11,98 @@ Context {St1 St2 : Type}.
 #[local] Notation prop1 := (property St1).
 #[local] Notation prop2 := (property St2).
 
-(* Adjoint rules *)
-
 Theorem map_adj_pre_univ_map (f : St1 -> St2) (F : prop1) (G : prop2) :
-    valid ((\map f F) \impl G)
-    <->
-    valid (F          \impl (\pre_univ_map f G)).
+    @map_adj_pre_univ_map_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_adj_pre_univ_map_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_adj_pre_univ_map.
 
 Theorem pre_map_adj_univ_map (f : St1 -> St2) (F : prop1) (G : prop2) :
-    valid ((\pre_map f G) \impl F)
-    <->
-    valid (G              \impl (\univ_map f F)).
+    @pre_map_adj_univ_map_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.pre_map_adj_univ_map_proof St1 St2 f F G).
+Qed.
+Print Assumptions pre_map_adj_univ_map.
 
 Theorem rel_map_adj_pre_univ_rel_map (r : St1 -> St2 -> Prop) (F : prop1) (G : prop2) :
-    valid ((\rel_map r F) \impl G)
-    <->
-    valid (F              \impl (\pre_univ_rel_map r G)).
+    @rel_map_adj_pre_univ_rel_map_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_adj_pre_univ_rel_map_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_adj_pre_univ_rel_map.
 
 Theorem pre_rel_map_adj_univ_rel_map (r : St1 -> St2 -> Prop) (F : prop1) (G : prop2) :
-    valid ((\pre_rel_map r G) \impl F)
-    <->
-    valid (G                  \impl (\univ_rel_map r F)).
+    @pre_rel_map_adj_univ_rel_map_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
-
-(* Elim via subst *)
+exact (@Map_proof.pre_rel_map_adj_univ_rel_map_proof St1 St2 r F G).
+Qed.
+Print Assumptions pre_rel_map_adj_univ_rel_map.
 
 Theorem subst_equiv_pre_map (f : St1 -> St2) (G : prop2) :
-    util_stuttering_closed G
-    ->
-    valid (
-        (\subst f G)
-        \equiv
-        (\pre_map f G)).
+    @subst_equiv_pre_map_def St1 St2 f G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.subst_equiv_pre_map_proof St1 St2 f G).
+Qed.
+Print Assumptions subst_equiv_pre_map.
 
 Theorem subst_equiv_pre_univ_map (f : St1 -> St2) (G : prop2) :
-    util_stuttering_closed G
-    ->
-    valid (
-        (\subst f G)
-        \equiv
-        (\pre_univ_map f G)).
+    @subst_equiv_pre_univ_map_def St1 St2 f G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.subst_equiv_pre_univ_map_proof St1 St2 f G).
+Qed.
+Print Assumptions subst_equiv_pre_univ_map.
 
 Theorem pre_map_equiv_pre_univ_map (f : St1 -> St2) (G : prop2) :
-    util_stuttering_closed G
-    ->
-    valid (
-        (\pre_map f G)
-        \equiv
-        (\pre_univ_map f G)).
+    @pre_map_equiv_pre_univ_map_def St1 St2 f G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.pre_map_equiv_pre_univ_map_proof St1 St2 f G).
+Qed.
+Print Assumptions pre_map_equiv_pre_univ_map.
 
 Theorem rel_map_impl_pre_map (r : St1 -> St2 -> Prop) (e : St2 -> St1) (F : prop1) :
-    (forall s1 s2, r s1 s2 -> s1 = e s2)
-    ->
-    valid (
-        (\rel_map r F)
-        \impl
-        (\pre_map e F)).
+    @rel_map_impl_pre_map_def St1 St2 r e F.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_impl_pre_map_proof St1 St2 r e F).
+Qed.
+Print Assumptions rel_map_impl_pre_map.
 
 Theorem pre_univ_map_impl_univ_rel_map (r : St1 -> St2 -> Prop) (e : St2 -> St1) (F : prop1) :
-    (forall s1 s2, r s1 s2 -> s1 = e s2)
-    ->
-    valid (
-        (\pre_univ_map e F)
-        \impl
-        (\univ_rel_map r F)).
+    @pre_univ_map_impl_univ_rel_map_def St1 St2 r e F.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.pre_univ_map_impl_univ_rel_map_proof St1 St2 r e F).
+Qed.
+Print Assumptions pre_univ_map_impl_univ_rel_map.
 
 Theorem pre_rel_map_impl_pre_map (r : St1 -> St2 -> Prop) (f : St1 -> St2) (G : prop2) :
-    (forall s1 s2, r s1 s2 -> (f s1) = s2)
-    ->
-    valid (
-        (\pre_rel_map r G)
-        \impl
-        (\pre_map f G)).
+    @pre_rel_map_impl_pre_map_def St1 St2 r f G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.pre_rel_map_impl_pre_map_proof St1 St2 r f G).
+Qed.
+Print Assumptions pre_rel_map_impl_pre_map.
 
 Theorem pre_univ_map_impl_pre_univ_rel_map (r : St1 -> St2 -> Prop) (f : St1 -> St2) (G : prop2) :
-    (forall s1 s2, r s1 s2 -> (f s1) = s2)
-    ->
-    valid (
-        (\pre_univ_map f G)
-        \impl
-        (\pre_univ_rel_map r G)).
+    @pre_univ_map_impl_pre_univ_rel_map_def St1 St2 r f G.
 Proof.
-(* TODO *) Admitted.
-
-(* TODO: Find name... *)
+exact (@Map_proof.pre_univ_map_impl_pre_univ_rel_map_proof St1 St2 r f G).
+Qed.
+Print Assumptions pre_univ_map_impl_pre_univ_rel_map.
 
 Theorem map_and_pre_map (f : St1 -> St2) (F : prop1) (G : prop2) :
-    valid (
-        ((\map f F) \land G)
-        \impl
-        (\map f (F \land (\pre_map f G)))).
+    @map_and_pre_map_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_and_pre_map_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_and_pre_map.
 
 Theorem rel_map_and_pre_rel_map (r : St1 -> St2 -> Prop) (F : prop1) (G : prop2) :
-    valid (
-        ((\rel_map r F) \land G)
-        \impl
-        (\rel_map r (F \land (\pre_rel_map r G)))).
+    @rel_map_and_pre_rel_map_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_and_pre_rel_map_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_and_pre_rel_map.
 
 End map.
-
-(* Derived: ... *)
-
-(* Indepdendent context to `Section map` *)
 
 Section map_2.
 
@@ -143,158 +110,102 @@ Context {St1 St2 : Type}.
 #[local] Notation prop1 := (property St1).
 #[local] Notation prop2 := (property St2).
 
-(* Elim via subst *)
-
 Corollary rel_map_impl_subst (r : St1 -> St2 -> Prop) (e : St2 -> St1) (F : prop1) :
-    util_stuttering_closed F
-    ->
-    (forall s1 s2, r s1 s2 -> s1 = e s2)
-    ->
-    valid (
-        (\rel_map r F)
-        \impl
-        (\subst e F)).
+    @rel_map_impl_subst_def St1 St2 r e F.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_impl_subst_proof St1 St2 r e F).
+Qed.
+Print Assumptions rel_map_impl_subst.
 
 Corollary rel_map_impl_subst_proj_fst (F : prop1) :
-    util_stuttering_closed F
-    ->
-    valid (
-        (\rel_map (fun s1 (s2 : St1 * St2) => s1 = fst s2) F)
-        \impl
-        (\subst fst F)).
+    @rel_map_impl_subst_proj_fst_def St1 St2 F.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_impl_subst_proj_fst_proof St1 St2 F).
+Qed.
+Print Assumptions rel_map_impl_subst_proj_fst.
 
 Corollary rel_map_impl_subst_proj_snd (G : prop2) :
-    util_stuttering_closed G
-    ->
-    valid (
-        (\rel_map (fun s1 (s2 : St1 * St2) => s1 = snd s2) G)
-        \impl
-        (\subst snd G)).
+    @rel_map_impl_subst_proj_snd_def St1 St2 G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_impl_subst_proj_snd_proof St1 St2 G).
+Qed.
+Print Assumptions rel_map_impl_subst_proj_snd.
 
 Corollary subst_impl_univ_rel_map (r : St1 -> St2 -> Prop) (e : St2 -> St1) (F : prop1) :
-    util_stuttering_closed F
-    ->
-    (forall s1 s2, r s1 s2 -> s1 = e s2)
-    ->
-    valid (
-        (\subst e F)
-        \impl
-        (\univ_rel_map r F)).
+    @subst_impl_univ_rel_map_def St1 St2 r e F.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.subst_impl_univ_rel_map_proof St1 St2 r e F).
+Qed.
+Print Assumptions subst_impl_univ_rel_map.
 
 Corollary pre_rel_map_impl_subst (r : St1 -> St2 -> Prop) (f : St1 -> St2) (G : prop2) :
-    (forall s1 s2, r s1 s2 -> (f s1) = s2)
-    ->
-    util_stuttering_closed G
-    ->
-    valid (
-        (\pre_rel_map r G)
-        \impl
-        (\subst f G)).
+    @pre_rel_map_impl_subst_def St1 St2 r f G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.pre_rel_map_impl_subst_proof St1 St2 r f G).
+Qed.
+Print Assumptions pre_rel_map_impl_subst.
 
 Corollary subst_impl_pre_univ_rel_map (r : St1 -> St2 -> Prop) (f : St1 -> St2) (G : prop2) :
-    (forall s1 s2, r s1 s2 -> (f s1) = s2)
-    ->
-    util_stuttering_closed G
-    ->
-    valid (
-        (\subst f G)
-        \impl
-        (\pre_univ_rel_map r G)).
+    @subst_impl_pre_univ_rel_map_def St1 St2 r f G.
 Proof.
-(* TODO *) Admitted.
-
-(* Distributivity *)
+exact (@Map_proof.subst_impl_pre_univ_rel_map_proof St1 St2 r f G).
+Qed.
+Print Assumptions subst_impl_pre_univ_rel_map.
 
 Theorem map_and_distr (f : St1 -> St2) (F G : prop1) :
-    valid (
-        (\map f (F \land G))
-        \impl  (* c.f. \equiv in [map_and_distr_indep] *)
-        ((\map f F) \land (\map f G))).
+    @map_and_distr_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_and_distr_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_and_distr.
 
 Theorem rel_map_and_distr (r : St1 -> St2 -> Prop) (F G : prop1) :
-    valid (
-        (\rel_map r (F \land G))
-        \impl
-        ((\rel_map r F) \land (\rel_map r G))).
+    @rel_map_and_distr_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
-
-(* Distributivity with indep hypothesis *)
+exact (@Map_proof.rel_map_and_distr_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_and_distr.
 
 Theorem map_and_distr_r (f : St1 -> St2) (F G : prop1) :
-    valid (
-        ((\map f F) \land (\univ_map f G))
-        \impl
-        (\map f (F \land G))).
+    @map_and_distr_r_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_and_distr_r_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_and_distr_r.
 
 Theorem rel_map_and_distr_r (r : St1 -> St2 -> Prop) (F G : prop1) :
-    valid (
-        ((\rel_map r F) \land (\univ_rel_map r G))
-        \impl
-        (\rel_map r (F \land G))).
+    @rel_map_and_distr_r_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_and_distr_r_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_and_distr_r.
 
 Theorem map_and_distr_indep (f : St1 -> St2) (F G : prop1) :
-    valid (
-        (\map f G)
-        \impl
-        (\univ_map f G))
-    ->
-    valid (
-        (\map f (F \land G))
-        \equiv  (* c.f. \impl in [map_and_distr] *)
-        (
-            (\map f F)
-            \land
-            (\map f G))).
+    @map_and_distr_indep_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_and_distr_indep_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_and_distr_indep.
 
 Theorem rel_map_and_distr_indep (r : St1 -> St2 -> Prop) (F G : prop1) :
-    valid (
-        (\rel_map r G)
-        \impl
-        (\univ_rel_map r G))
-    ->
-    valid (
-        (\rel_map r (F \land G))
-        \equiv  (* c.f. \impl in [rel_map_and_distr] *)
-        (
-            (\rel_map r F)
-            \land
-            (\rel_map r G))).
+    @rel_map_and_distr_indep_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
-
-(* Name... *)
+exact (@Map_proof.rel_map_and_distr_indep_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_and_distr_indep.
 
 Theorem map_impl (f : St1 -> St2) (F G : prop1) :
-    valid (F \impl G)
-    ->
-    valid ((\map f F) \impl (\map f G)).
+    @map_impl_def St1 St2 f F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.map_impl_proof St1 St2 f F G).
+Qed.
+Print Assumptions map_impl.
 
 Theorem rel_map_impl (r : St1 -> St2 -> Prop) (F G : prop1) :
-    valid (F \impl G)
-    ->
-    valid ((\rel_map r F) \impl (\rel_map r G)).
+    @rel_map_impl_def St1 St2 r F G.
 Proof.
-(* TODO *) Admitted.
+exact (@Map_proof.rel_map_impl_proof St1 St2 r F G).
+Qed.
+Print Assumptions rel_map_impl.
 
 End map_2.

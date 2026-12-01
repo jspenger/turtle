@@ -2,210 +2,124 @@
 
 Require Import turtle.tla.TLA.
 
-#[local] Open Scope tla_scope.
+Require Export turtle.tla.lib.LL94_def.
+Require turtle.tla.lib.LL94_proof.
 
 Section ll94.
 
 Context {State : Type}.
 #[local] Notation prop := (property State).
 
-(* ========================================================================== *)
-(* The proof rules are from (unless otherwise stated `Not from ref`):         *)
-(* [1]                                                                        *)
-(* > Leslie Lamport. 1994. The temporal logic of actions. ACM Trans. Program. *)
-(* > Lang. Syst. 16, 3 (May 1994), 872-923.                                   *)
-(* > https://doi.org/10.1145/177492.177726                                    *)
-(* ========================================================================== *)
-
-(* ========================================================================== *)
-(* The Rules of Simple Temporal Logic                                         *)
-(* ========================================================================== *)
-
 Lemma STL1 (F : prop) :
-    valid F ->
-        valid ([]F).
+    @STL1_def State F.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL1_proof State F).
+Qed.
+Print Assumptions STL1.
 
 Lemma STL2 (F : prop) :
-    valid ([]F \impl F).
+    @STL2_def State F.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL2_proof State F).
+Qed.
+Print Assumptions STL2.
 
 Lemma STL3 (F : prop) :
-    util_stuttering_closed F ->
-        valid ([][]F \equiv []F).
+    @STL3_def State F.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL3_proof State F).
+Qed.
+Print Assumptions STL3.
 
 Lemma STL4 (F G : prop) :
-    valid (F \impl G) ->
-        valid ([]F \impl []G).
+    @STL4_def State F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL4_proof State F G).
+Qed.
+Print Assumptions STL4.
 
 Lemma STL5 (F G : prop) :
-    valid (
-        [](F \land G) \equiv
-            []F \land []G
-    ).
+    @STL5_def State F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL5_proof State F G).
+Qed.
+Print Assumptions STL5.
 
 Lemma STL6 (F G : prop) :
-    (util_stuttering_closed F /\ util_stuttering_closed G) ->
-        valid (
-            <>[]F \land <>[]G
-            \equiv
-            <>[](F \land G)
-        ).
+    @STL6_def State F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL6_proof State F G).
+Qed.
+Print Assumptions STL6.
 
 Lemma LATTICE (T : Type) (wf_rel : T -> T -> Prop) (F : prop) (H : T -> prop) (G : prop) :
-    (util_stuttering_closed G
-    /\ (forall c : T, util_stuttering_closed (H c))
-    (* The well-founded partial order `wf_rel` is of direction 'less-than'
-       whereas Lamport's partial order `\succ` is of direction 'greater-than' *)
-    /\ well_founded wf_rel
-    /\ valid (
-        F \impl (
-            \A c \in T \st
-                H c \leadsto
-                    (G \lor (\E d \in T \st ((Lift0 (wf_rel d c)) \land (H d))))
-        )
-    ))
-    ->
-    valid (F \impl ((\E c \st (H c)) \leadsto G)).
+    @LATTICE_def State T wf_rel F H G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.LATTICE_proof State T wf_rel F H G).
+Qed.
+Print Assumptions LATTICE.
 
-(* Some of the presented proof rules could be strengthened. This applies to
-        STL4 (for which the strengthened version is STL4_2 (Merz 2003)), TLA1,
-        TLA2, INV1, LATTICE, F2. They are currently written in the form
-        `valid A -> valid B`, and could be strengthened to
-        `valid ([]A \impl B)`. `_R1` proves that the strengthened form implies
-        the other.
-   [2]
-   > Stephan Merz. 2003. On the Logic of TLA+. Computing and Informatics. 22,
-   > 3-4 (2003), 351-379
-    *)
-
-(* STL4 (Merz, 2003) *)
 Lemma STL4_2 (F G : prop) :
-    valid (
-        [](F \impl G) \impl
-            ([]F \impl []G)).
+    @STL4_2_def State F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.STL4_2_proof State F G).
+Qed.
+Print Assumptions STL4_2.
 
-(* Note: not from references *)
 Lemma _R1 (F G : prop) :
-    valid ([]F \impl G)
-        -> valid F
-            -> valid G.
+    @_R1_def State F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof._R1_proof State F G).
+Qed.
+Print Assumptions _R1.
 
-(* Note: not from references *)
 Lemma _R2 (F G : prop) :
-    valid (F \impl G)
-        -> valid F
-            -> valid G.
+    @_R2_def State F G.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* The Basic Rules of TLA                                                     *)
-(* ========================================================================== *)
+exact (@LL94_proof._R2_proof State F G).
+Qed.
+Print Assumptions _R2.
 
 Lemma TLA1 {V : Type} (P : prop) (f : State -> V) :
-    util_stuttering_closed P
-    ->
-    valid (
-        (P \land (\unchanged f))
-        \impl
-        (P ')
-    )
-    ->
-    valid (
-        []P
-        \equiv
-        (P \land []([P \impl P ']_f))
-    ).
+    @TLA1_def State V P f.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.TLA1_proof State V P f).
+Qed.
+Print Assumptions TLA1.
 
 Lemma TLA2 {Vf Vg : Type} (P A Q B : prop) (f : State -> Vf) (g : State -> Vg) :
-    valid (
-        (P \land ([A]_f))
-        \impl
-        (Q \land ([B]_g))
-    )
-    ->
-    valid (
-        ([]P \land []([A]_f))
-        \impl
-        ([]Q \land []([B]_g))
-    ).
+    @TLA2_def State Vf Vg P A Q B f g.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* Additional Rules                                                           *)
-(* ========================================================================== *)
+exact (@LL94_proof.TLA2_proof State Vf Vg P A Q B f g).
+Qed.
+Print Assumptions TLA2.
 
 Lemma INV1 {V : Type} (I N : prop) (f : State -> V) :
-    util_stuttering_closed I ->
-    valid (
-        (I \land ([N]_f))
-        \impl
-        (I ')
-    ) ->
-    valid (
-        (I \land ([]([N]_f)))
-        \impl
-        ([]I)
-    ).
+    @INV1_def State V I N f.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.INV1_proof State V I N f).
+Qed.
+Print Assumptions INV1.
 
 Lemma INV2 {V : Type} (I N : prop) (f : State -> V) :
-    util_stuttering_closed I ->
-    valid (
-        ([]I)
-        \impl
-        (
-            ([]([N]_f))
-            \equiv
-            ([]([(N \land I \land I ')]_f))
-        )
-    ).
+    @INV2_def State V I N f.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* Quantification                                                             *)
-(* ========================================================================== *)
+exact (@LL94_proof.INV2_proof State V I N f).
+Qed.
+Print Assumptions INV2.
 
 Lemma F1 {T : Type} (F : T -> prop) (e : T) :
-    valid (
-        (F e)
-        \impl
-        (\E c \st (F c))
-    ).
+    @F1_def State T F e.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.F1_proof State T F e).
+Qed.
+Print Assumptions F1.
 
 Lemma F2 {T : Type} (F : T -> prop) (G : prop) :
-    valid (
-        (\A c \st ((F c) \impl G))
-    )
-    ->
-    valid(
-        ((\E c \st (F c)) \impl G)
-    ).
+    @F2_def State T F G.
 Proof.
-(* TODO *) Admitted.
+exact (@LL94_proof.F2_proof State T F G).
+Qed.
+Print Assumptions F2.
 
 End ll94.

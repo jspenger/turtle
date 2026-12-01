@@ -8,5 +8,9 @@
 conf_default.v
 main_1.v
 main_2.v
+thm_def.v
+thm_proof.v
 thm.v
+thm_2_non_trivial_def.v
+thm_2_non_trivial_proof.v
 thm_2_non_trivial.v

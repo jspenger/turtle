@@ -1,221 +1,81 @@
 (* SPDX-License-Identifier: Apache-2.0 OR MIT *)
 
-Require Import PeanoNat.
-Require Import turtle.tla.TLA.
-
-#[local] Open Scope tla_scope.
-
-(* ========================================================================== *)
-(* The hour-clock (HC) specification is adapted from:                         *)
-(* > Leslie Lamport. 2002. Specifying Systems: The TLA+ Language and Tools    *)
-(* > for Hardware and Software Engineers. Addison-Wesley.                     *)
-(* The hour-minute-clock (HCM) specification is adapted from:                 *)
-(* > Leslie Lamport, Stephan Merz. 2017. Auxiliary Variables in TLA+. CoRR    *)
-(* > abs/1703.05121. https://arxiv.org/abs/1703.05121.                        *)
-(* ========================================================================== *)
-
-(* ========================================================================== *)
-(* The hour clock                                                             *)
-(* ========================================================================== *)
-
-Module HC.
-    Record State := Build_State { hour : nat }.
-    #[local] Notation prop := (property State).
-    Definition vars (s : State) : State := s.
-
-    Definition Init : prop := Lift1 (fun s => 
-        1 <= hour s <= 12
-    ).
-
-    Definition Next : prop := Lift2 (fun s s' => 
-        hour s' = (hour s mod 12) + 1
-    ).
-
-    Definition Spec : prop := (
-        Init \land [][Next]_vars
-    ).
-End HC.
-
-(* ========================================================================== *)
-(* Safety                                                                     *)
-(* ========================================================================== *)
-
-(* ========================================================================== *)
-(* Safety: valid (HC.Spec \impl Type_OK), valid (HC.Spec \impl Incr_OK)       *)
-(* ========================================================================== *)
-
-Definition Type_OK : property HC.State := [] Lift1 (fun s =>
-    1 <= HC.hour s <= 12
-).
-
-Definition Incr_OK : property HC.State := [] Lift2 (fun s s' =>
-    match HC.hour s with
-        | 1  => HC.hour s' = 1  \/ HC.hour s' = 2
-        | 2  => HC.hour s' = 2  \/ HC.hour s' = 3
-        | 3  => HC.hour s' = 3  \/ HC.hour s' = 4
-        | 4  => HC.hour s' = 4  \/ HC.hour s' = 5
-        | 5  => HC.hour s' = 5  \/ HC.hour s' = 6
-        | 6  => HC.hour s' = 6  \/ HC.hour s' = 7
-        | 7  => HC.hour s' = 7  \/ HC.hour s' = 8
-        | 8  => HC.hour s' = 8  \/ HC.hour s' = 9
-        | 9  => HC.hour s' = 9  \/ HC.hour s' = 10
-        | 10 => HC.hour s' = 10 \/ HC.hour s' = 11
-        | 11 => HC.hour s' = 11 \/ HC.hour s' = 12
-        | 12 => HC.hour s' = 12 \/ HC.hour s' = 1
-        | _ => True
-    end
-).
+Require Export turtle.examples.hourclock.HourClock_def.
+Require turtle.examples.hourclock.HourClock_proof.
 
 Theorem hc_impl_type_ok :
-    valid (
-        HC.Spec \impl Type_OK
-    ).
+    hc_impl_type_ok_def.
 Proof.
-    (* The proof is left as an exercise for the reader ;-) *)
-(* TODO *) Admitted.
+exact @HourClock_proof.hc_impl_type_ok_proof.
+Qed.
+Print Assumptions hc_impl_type_ok.
 
 Theorem hc_impl_incr_ok :
-    valid (
-        HC.Spec \impl Incr_OK
-    ).
+    hc_impl_incr_ok_def.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* Safety props imply hc: valid ((Type_OK \land Incr_OK) \impl HC.Spec)       *)
-(* ========================================================================== *)
+exact @HourClock_proof.hc_impl_incr_ok_proof.
+Qed.
+Print Assumptions hc_impl_incr_ok.
 
 Theorem safety_impl_hc :
-    valid (
-        (Type_OK \land Incr_OK) \impl HC.Spec
-    ).
+    safety_impl_hc_def.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* Liveness                                                                   *)
-(* ========================================================================== *)
-
-(* ========================================================================== *)
-(* Liveness: The hour clock visits every hour (1..12) infinitely often        *)
-(* ========================================================================== *)
-
-Definition HC_Is_Live : property HC.State :=
-    \A x \in { x : nat | 1 <= x <= 12 } \st (
-        []<> Lift1 (fun s =>
-            HC.hour s = proj1_sig x
-        )
-    ).
-
-(* ========================================================================== *)
-(* Hour clock is not live: ~ valid (HC.Spec \impl HC_Is_Live)                 *)
-(* ========================================================================== *)
+exact @HourClock_proof.safety_impl_hc_proof.
+Qed.
+Print Assumptions safety_impl_hc.
 
 Theorem not_hc_impl_live :
-    ~ valid (
-        HC.Spec \impl HC_Is_Live
-    ).
+    not_hc_impl_live_def.
 Proof.
-(* TODO *) Admitted.
-
-(* ========================================================================== *)
-(* Fair hour clock is live: valid ((HC.Spec \land F) \impl HC_Is_Live)        *)
-(* ========================================================================== *)
-
-Definition F : property HC.State :=
-    \wf HC.Next \sub HC.vars.
+exact @HourClock_proof.not_hc_impl_live_proof.
+Qed.
+Print Assumptions not_hc_impl_live.
 
 Theorem fair_hc_impl_live :
-    valid (
-        (HC.Spec \land F) \impl HC_Is_Live
-    ).
+    fair_hc_impl_live_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.fair_hc_impl_live_proof.
+Qed.
+Print Assumptions fair_hc_impl_live.
 
-(* ========================================================================== *)
-(* Refinemenet                                                                *)
-(* ========================================================================== *)
-
-(* ========================================================================== *)
-(* The hour-minute clock                                                      *)
-(* ========================================================================== *)
-
-Module HMC.
-    Record State := Build_State { hour : nat ; minute : nat }.
-    #[local] Notation prop := (property State).
-    Definition vars (s : State) : State := s.
-
-    Definition Init : prop := Lift1 (fun s =>
-        1 <= hour s <= 12
-            /\ minute s <= 59
-    ).
-
-    Definition Next : prop := Lift2 (fun s s' =>
-        if minute s <? 59 then
-            minute s' = minute s + 1
-                /\ hour s' = hour s
-        else
-            minute s' = 0
-                /\ hour s' = (hour s mod 12) + 1
-    ).
-
-    Definition Spec : prop := (
-        Init \land [][Next]_vars
-    ).
-
-    Definition F : property HMC.State :=
-        \wf HMC.Next \sub HMC.vars.
-End HMC.
-
-(* ========================================================================== *)
-(* Refinement: valid ((\map r HMC.Spec) \impl HC.Spec)                        *)
-(* ========================================================================== *)
-
-Definition r (s : HMC.State) : HC.State := 
-    HC.Build_State (HMC.hour s).
-
-Theorem hmc_refines_hc : 
-    valid (
-        (\map r HMC.Spec) \impl HC.Spec
-    ).
+Theorem hmc_refines_hc :
+    hmc_refines_hc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.hmc_refines_hc_proof.
+Qed.
+Print Assumptions hmc_refines_hc.
 
-Theorem hc_refines_hmc : 
-    valid (
-        HC.Spec \impl (\map r HMC.Spec)
-    ).
+Theorem hc_refines_hmc :
+    hc_refines_hmc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.hc_refines_hmc_proof.
+Qed.
+Print Assumptions hc_refines_hmc.
 
-Theorem hmc_equiv_hc : 
-    valid (
-        (\map r HMC.Spec) \equiv HC.Spec
-    ).
+Theorem hmc_equiv_hc :
+    hmc_equiv_hc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.hmc_equiv_hc_proof.
+Qed.
+Print Assumptions hmc_equiv_hc.
 
-(* ========================================================================== *)
-(* Refinement with fairness                                                   *)
-(* ========================================================================== *)
-
-Theorem fair_hmc_refines_fair_hc : 
-    valid (
-        (\map r (HMC.Spec \land HMC.F)) \impl (HC.Spec \land F)
-    ).
+Theorem fair_hmc_refines_fair_hc :
+    fair_hmc_refines_fair_hc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.fair_hmc_refines_fair_hc_proof.
+Qed.
+Print Assumptions fair_hmc_refines_fair_hc.
 
-Theorem fair_hc_refines_fair_hmc : 
-    valid (
-        (HC.Spec \land F) \impl (\map r (HMC.Spec \land HMC.F))
-    ).
+Theorem fair_hc_refines_fair_hmc :
+    fair_hc_refines_fair_hmc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.fair_hc_refines_fair_hmc_proof.
+Qed.
+Print Assumptions fair_hc_refines_fair_hmc.
 
-Theorem fair_hmc_equiv_fair_hc : 
-    valid (
-        (\map r (HMC.Spec \land HMC.F)) \equiv (HC.Spec \land F)
-    ).
+Theorem fair_hmc_equiv_fair_hc :
+    fair_hmc_equiv_fair_hc_def.
 Proof.
-(* TODO *) Admitted.
+exact @HourClock_proof.fair_hmc_equiv_fair_hc_proof.
+Qed.
+Print Assumptions fair_hmc_equiv_fair_hc.

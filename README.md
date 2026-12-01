@@ -73,3 +73,4 @@ The following exceptions are not covered by the license(s) above:
 * [License info](examples/02-turtle-tla-proof-rules/LICENSE) : [examples/02-turtle-tla-proof-rules/](examples/02-turtle-tla-proof-rules)
 * [License info](examples/03-turtle-compat-sail-riscv-print32/LICENSE) : [examples/03-turtle-compat-sail-riscv-print32/](examples/03-turtle-compat-sail-riscv-print32)
 * [License info](examples/04-turtle-compat-sail-riscv-fibonacci/LICENSE) : [examples/04-turtle-compat-sail-riscv-fibonacci/](examples/04-turtle-compat-sail-riscv-fibonacci)
+* Any file with a filename ending in `_proof.v`

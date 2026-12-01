@@ -1,21 +1,18 @@
 (* SPDX-License-Identifier: NoAssertionLicense *)
 
-Require Import turtle.tla.TLA.
-Require Import turtle.compat.sail.riscv.prelude_all.
-Require Import turtle.compat.sail.riscv.lib.unsafe.libc.prelude_all.
-Require Import turtle.compat.sail.riscv.examples.fib.main.
-Require Import turtle.compat.sail.riscv.examples.fib.thm_1.
-
-#[local] Open Scope tla_scope.
+Require Export turtle.compat.sail.riscv.examples.fib.thm_2_def.
+Require turtle.compat.sail.riscv.examples.fib.thm_2_proof.
 
 Theorem thm_2_1 :
-        valid ((\map (rm e_static) (E e_static \land unsafe_libc e_static))
-                        \impl (\univ_map (rm e_static) (unsafe_libc e_static))).
-        Proof.
-        (* TODO *) Admitted.
+        thm_2_1_def.
+Proof.
+exact @thm_2_proof.thm_2_1_proof.
+Qed.
+Print Assumptions thm_2_1.
 
 Theorem thm_2_2 :
-        valid ((\map (rm e_static) (E e_static \land exec_static main_s))
-                        \impl (\univ_map (rm e_static) (exec_static main_s))).
-        Proof.
-        (* TODO *) Admitted.
+        thm_2_2_def.
+Proof.
+exact @thm_2_proof.thm_2_2_proof.
+Qed.
+Print Assumptions thm_2_2.

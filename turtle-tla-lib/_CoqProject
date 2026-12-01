@@ -3,11 +3,25 @@
 -Q ../turtle-tla turtle.tla
 -Q .            turtle.tla.lib
 
+Common_def.v
+Common_proof.v
 Common.v
+LL94_def.v
+LL94_proof.v
 LL94.v
+LL94_2_def.v
+LL94_2_proof.v
 LL94_2.v
+classical/LL94_2_def.v
+classical/LL94_2_proof.v
 classical/LL94_2.v
+AL95_def.v
+AL95_proof.v
 AL95.v
+Map_def.v
+Map_proof.v
 Map.v
+WellFormed_def.v
+WellFormed_proof.v
 WellFormed.v
 Prelude.v
