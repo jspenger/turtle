@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: NoAssertionLicense
+
+-Q ../turtle-tla               turtle.tla
+-Q ../turtle-compat/sail-riscv turtle.compat.sail.riscv
+-R ../turtle-compat/sail-riscv/deps/sail-riscv/build/rocq  Riscv
+-Q .                           turtle.gen
+
+a_proof.v
+b_proof.v
+c_proof.v
+d_proof.v
+e_proof.v
+f_proof.v
+g_proof.v
+h_proof.v
+i_proof.v
+j_proof.v
+k_proof.v
+l_proof.v
+m_proof.v
+n_proof.v
+o_proof.v
+p_proof.v
+q_proof.v
+r_proof.v
+s_proof.v
+t_proof.v
+u_proof.v
+v_proof.v
+w_proof.v
+x_proof.v
+y_proof.v
+z_proof.v
