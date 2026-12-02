@@ -3,7 +3,7 @@
 
 set -u
 
-USAGE="usage: $0 FILE [FILE ...]"
+USAGE="usage: $0 [-l LEVEL] FILE [FILE ...]"
 
 if [ $# -eq 0 ]; then
     echo "$USAGE" >&2
@@ -15,69 +15,102 @@ if [ "$1" = "-h" ] || [ "$1" = "--help" ]; then
     exit 0
 fi
 
-ADD_BLACKLIST="add +(field|loadpath|ml|morphism|parametric|rec|relation|ring|search|setoid|zify)"
+LEVEL=1
 
-SET_BLACKLIST="set +(allow|definitional|guard|implicit|nested|positivity|universe)"
+if [ "$1" = "-l" ]; then
+    LEVEL="$2"
+    shift 2
+fi
 
-BLACKLIST="$ADD_BLACKLIST
-$SET_BLACKLIST
-admit
+BLACKLIST_L1="admit
+axiom
+bypass_check
+conjecture
+context
+cumulative
+cumulativity
+declare
+definitional
+drop
+dump
+extract
+give_up
+hypothes
+include
+load
+loadpath
+ltac2
+ml +module
+ml +path
+ml *\$
+native_compute
+no_check
+parameter
+polymorph
+primitive
+private
+redirect
+register
+rewrite +rule
+rewrite *\$
+sort
+sorts
+symbol
+unset
+universes
+variable
+<<:
+<\+"
+
+BLACKLIST_L2="$BLACKLIST_L1
+add +(field|loadpath|ml|morphism|parametric|rec|relation|ring|search|setoid|zify)
+add *\$
+set +(allow|definitional|guard|implicit|nested|positivity|universe)
+set *\$
+::=
+<:
 arguments
 attributes
-axiom
 back
-bypass_check
 canonical
 class
 coercion
-conjecture
 constraint
-context
-declare
 derive
-drop
 existing
 export
-extract
 generalizable
-give_up
 global
 hint
-hypothes
 implicit
 import
-include
 infix
 instance
-load
 ltac
-ml +module
-ml +path
-native_compute
 notation
 obligation
 opaque
-parameter
-primitive
 program
-redirect
-register
 require
 reset
 restart
-rewrite +rule
 scope
 strategy
 structure
-symbol
+subclass
 transparent
+typeclass
 undo
 universe
-unset
-variable
 vm_compute"
 
-LC_ALL=C grep -HniEb --color=auto -- "$BLACKLIST" "$@"
+CHOICE="$BLACKLIST_L2"
+
+if [ "$LEVEL" = 1 ]; then
+    CHOICE="$BLACKLIST_L1"
+fi
+
+LC_ALL=C grep -HniEb --color=auto -- "$CHOICE" "$@"
 case $? in
     0) echo "lint-blacklist ERR" >&2; exit 1 ;;
     1) echo "lint-blacklist OK" ;;
